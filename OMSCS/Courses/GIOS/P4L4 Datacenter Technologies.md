@@ -90,12 +90,12 @@ This was the birth of AWS and Amazon's Elastic Compute Cloud (EC2).
 	- 750,000 new users in 3 days
 - cannot achieve this with traditional in-house machine deployment and provisioning tools
 
-![[Pasted image 20221205190908.png]]
+![Pasted image 20221205190908.png](images/Pasted%20image%2020221205190908.png)
 
 ## Cloud Computing Requirements
 ### Traditional Approach
 
-![[Pasted image 20221205191247.png]]
+![Pasted image 20221205191247.png](images/Pasted%20image%2020221205191247.png)
 
 - buy and configure resources
 - determine capacity based on expected demand (peak)
@@ -105,7 +105,7 @@ This was the birth of AWS and Amazon's Elastic Compute Cloud (EC2).
 
 ### Ideal Cloud
 
-![[Pasted image 20221205191502.png]]
+![Pasted image 20221205191502.png](images/Pasted%20image%2020221205191502.png)
 
 - capacity scales elastically with demand
 - scaling in/out instantaneously, both up and down
@@ -185,7 +185,7 @@ This was the birth of AWS and Amazon's Elastic Compute Cloud (EC2).
 - you don't manage anything except your own data
 - ex: Gmail
 
-![[Pasted image 20221205193436.png]]
+![Pasted image 20221205193436.png](images/Pasted%20image%2020221205193436.png)
 
 ## Cloud Requirements
 1. "fungible" resources
@@ -261,7 +261,7 @@ The cloud is a...
 - Hadoop
 - Berkeley Data Analytics Stack (BDAS)
 
-![[Pasted image 20221205195410.png]]
+![Pasted image 20221205195410.png](images/Pasted%20image%2020221205195410.png)
 
-![[Pasted image 20221205195500.png]]
+![Pasted image 20221205195500.png](images/Pasted%20image%2020221205195500.png)
 

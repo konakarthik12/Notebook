@@ -24,7 +24,7 @@ Distributed file systems are like distributed storage facilities
 
 Modern operating systems hide the fact that a file system can store files in more than one storage device. They can also hide the fact that some of the files don't even exist on a local storage device. This is exposed via a file-system interface, which can has an abstracted VFS interface.
 
-![[Pasted image 20221203120800.png]]
+![Pasted image 20221203120800.png](images/Pasted%20image%2020221203120800.png)
 
 From the client machine's perspective, there's still only one file system, where some files have higher latency than others. From a systems design perspective, this is a distributed system.
 
@@ -47,7 +47,7 @@ From the client machine's perspective, there's still only one file system, where
 - server gives up control of the files
 - Examples: FTP, SVN
 
-![[Pasted image 20221203121611.png]]
+![Pasted image 20221203121611.png](images/Pasted%20image%2020221203121611.png)
 
 ### Extreme 2: True Remote File Access
 - server performs file I/O on behalf of the client
@@ -99,7 +99,7 @@ From the client machine's perspective, there's still only one file system, where
 	- clients perform operations on cached state (e.g. open/read/write)
 	- requires coherence mechanisms
 
-![[Pasted image 20221203123846.png]]
+![Pasted image 20221203123846.png](images/Pasted%20image%2020221203123846.png)
 
 How/when does client1 find out that client2 changed `F`?
 - SMP
@@ -119,11 +119,11 @@ In a DFS, files can be cached
 ## File Sharing Semantics on a DFS
 Whenever a file is modified by a process, the changed file is immediately available to other processes on that machine, even if the OS hasn't flushed the buffer cache back out to the disk, since all processes have access to that buffer cache.
 
-![[Pasted image 20221203125459.png]]
+![Pasted image 20221203125459.png](images/Pasted%20image%2020221203125459.png)
 
 In a DFS, that's not the case.
 
-![[Pasted image 20221203125549.png]]
+![Pasted image 20221203125549.png](images/Pasted%20image%2020221203125549.png)
 
 This is a classic distributed computing problem.
 - Consistency
@@ -199,7 +199,7 @@ Can combine both techniques.
 ## Networked File Systems (NFS)
 > clients access files over the network
 
-![[Pasted image 20221203134410.png]]
+![Pasted image 20221203134410.png](images/Pasted%20image%2020221203134410.png)
 
 - on open
 	- NFS server creates a file handle

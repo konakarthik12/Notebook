@@ -57,7 +57,7 @@ In general, RPC systems need to facilitate interactions between different proces
 	- access control, fault tolerance
 	- support different transport protocols
 
-![[Pasted image 20221113153614.png]]
+![Pasted image 20221113153614.png](images/Pasted%20image%2020221113153614.png)
 
 ### RPC: Addition Server Example
 - Client doesn't have the code to add 2 numbers.
@@ -69,7 +69,7 @@ In general, RPC systems need to facilitate interactions between different proces
 - Server uses the parameters to perform the requested operation
 - Results are passed back down to the client the same way that the request was passed to the server
 
-![[Pasted image 20221113155043.png]]
+![Pasted image 20221113155043.png](images/Pasted%20image%2020221113155043.png)
 
 ### RPC: Steps
 Server must register its functionality
@@ -116,7 +116,7 @@ IDLs are an agreement for how the protocols will be expressed.
 	- Java in JavaRMI
 
 Example XDR IDL:
-![[Pasted image 20221113155924.png]]
+![Pasted image 20221113155924.png](images/Pasted%20image%2020221113155924.png)
 
 Remember, IDLs are just the interface! They don't define the implementation!
 
@@ -157,7 +157,7 @@ Regardless of type, registries require naming conventions / naming protocols.
 ## Pointers in RPC
 You can't really pass pointers to remote servers, because they're an address that can only be retrieved on the same system.
 
-![[Pasted image 20221113172115.png]]
+![Pasted image 20221113172115.png](images/Pasted%20image%2020221113172115.png)
 
 RPC systems can make one of 2 decisions
 - No pointers allowed!
@@ -220,7 +220,7 @@ Developed in 80s by Sun for UNIX. Now widely available on other platforms.
 - older online references are still relevant
 - Linux man pages via `man rpc`
 
-![[Pasted image 20221115192708.png]]
+![Pasted image 20221115192708.png](images/Pasted%20image%2020221115192708.png)
 
 ### Example
 
@@ -298,7 +298,7 @@ Developer has to
 - link with stub objects
 - RPC Runtime does the rest
 
-![[Pasted image 20221115194137.png]]
+![Pasted image 20221115194137.png](images/Pasted%20image%2020221115194137.png)
 
 ### Registry
 - RPC daemon is called `portmapper`
@@ -411,6 +411,6 @@ Specification: https://tools.ietf.org/html/rfc4506
 		- UDP
 			- shared memory if on same machine
 
-![[Pasted image 20221115204135.png]]
+![Pasted image 20221115204135.png](images/Pasted%20image%2020221115204135.png)
 
 Docs: https://docs.oracle.com/javase/tutorial/rmi/

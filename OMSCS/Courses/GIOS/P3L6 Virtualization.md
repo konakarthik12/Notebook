@@ -13,7 +13,7 @@ Supplemental papers
 - [[P3L6 Popek and Goldberg Paper.pdf]]
 
 ## Defining Virtualization
-![[Pasted image 20221108190608.png]]
+![Pasted image 20221108190608.png](images/Pasted%20image%2020221108190608.png)
 
 - A **virtual machine** is an efficient, isolated duplicate of the real machine
 - VMs are supported by a **virtual machine monitor** (VMM)
@@ -74,7 +74,7 @@ What changed?
 		- drivers in VMM
 		- used to have Linux control core, now uses remote APIs
 
-![[Pasted image 20221108202435.png]]
+![Pasted image 20221108202435.png](images/Pasted%20image%2020221108202435.png)
 
 ### Hosted
 > a.k.a. Type 2
@@ -88,7 +88,7 @@ What changed?
 	- QEMU virtualizer
 	- leverages Linux's open-source community
 
-![[Pasted image 20221108203255.png]]
+![Pasted image 20221108203255.png](images/Pasted%20image%2020221108203255.png)
 
 ### Implementations Summary
 - Bare Metal / HyperVisor-Based implementations
@@ -141,7 +141,7 @@ What changed?
 		- `VMentry`
 		- These instructions switch between modes
 
-![[Pasted image 20221108204550.png]]
+![Pasted image 20221108204550.png](images/Pasted%20image%2020221108204550.png)
 
 ## Processor Virtualization
 ### Trap-and-Emulate Model
@@ -246,7 +246,7 @@ There's 3 key models for device virtualization.
 - VMM must have exact type of device as what VM expects. Launching the VM could cause the VM to crash if the device is removed.
 - VM migration is trickier because the VM now has a dependency on an external resource.
 
-![[Pasted image 20221108211904.png]]
+![Pasted image 20221108211904.png](images/Pasted%20image%2020221108211904.png)
 
 ### Hypervisor-Direct Model
 **Approach:** VMM intercepts all device accesses.
@@ -262,7 +262,7 @@ The VMM emulates device operations.
 - Adds latency on device operations
 - Device driver ecosystem must integrate with complexities in hypervisor
 
-![[Pasted image 20221108213214.png]]
+![Pasted image 20221108213214.png](images/Pasted%20image%2020221108213214.png)
 
 ### Split-Device Driver Model
 **Approach:** Device access control is split between
@@ -272,7 +272,7 @@ The VMM emulates device operations.
 - Eliminates emulation overhead.
 - Allows for better management of shared devices.
 
-![[Pasted image 20221108213504.png]]
+![Pasted image 20221108213504.png](images/Pasted%20image%2020221108213504.png)
 
 ## Key Virtualization-Related Hardware Features
 Hardware companies responded to growing popularity of virtualization.
@@ -291,5 +291,5 @@ AMD Pacifica and Intel Vanderpool Technology (Intel-VT). Circa 2005.
 - Additional x86 instructions to exercise/perform all features above
 
 ## x86 VT Revolution
-![[Pasted image 20221108215017.png]]
+![Pasted image 20221108215017.png](images/Pasted%20image%2020221108215017.png)
 

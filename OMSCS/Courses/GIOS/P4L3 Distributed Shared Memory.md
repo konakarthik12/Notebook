@@ -50,7 +50,7 @@ In current distributed computing applications, state is distributed across the c
 - ... runs some subset of the service
 - ... is a peer of all other nodes
 
-![[Pasted image 20221204190722.png]]
+![Pasted image 20221204190722.png](images/Pasted%20image%2020221204190722.png)
 
 Examples:
 - big data analytics
@@ -77,7 +77,7 @@ Each node...
 
 ## Hardware vs Software DSM
 ### Hardware-Supported
-![[Pasted image 20221204192025.png]]
+![Pasted image 20221204192025.png](images/Pasted%20image%2020221204192025.png)
 
 - relies on interconnect
 - OS manages larger virtual->physical memory mappings
@@ -180,7 +180,7 @@ when methods get triggered depends on the consistency model for the shared state
 	- for load balancing, performance, or reliability
 	- "home"/manager node controls management
 
-![[Pasted image 20221204201254.png]]
+![Pasted image 20221204201254.png](images/Pasted%20image%2020221204201254.png)
 
 ## Indexing Distributed State
 Each page (object) has...
@@ -245,32 +245,32 @@ In practice
 ### Sequential Consistency
 > Memory updates from different processors may be arbitrarily interleaved. ALL processes will see the same interleaving. Operations from the same processes will always appear in the order they were issued.
 
-![[Pasted image 20221204205355.png]]
+![Pasted image 20221204205355.png](images/Pasted%20image%2020221204205355.png)
 
 - It's ok to let one process see that M2 was updated before M1 was updated.
 - ...but it's NOT ok for another process to simultaneously see that M1 was updated before M2 was updated.
 
-![[Pasted image 20221204205953.png]]
+![Pasted image 20221204205953.png](images/Pasted%20image%2020221204205953.png)
 
 ### Causal Consistency
 > Causally related writes are ordered. There are no guarantees about "concurrent" writes. Writes performed on the same processor are shown to other nodes in the same order they're performed.
 
-![[Pasted image 20221204210647.png]]
+![Pasted image 20221204210647.png](images/Pasted%20image%2020221204210647.png)
 
 This is fine in this mode, because the update to M1 doesn't affect the update to M2.
 
-![[Pasted image 20221204210822.png]]
+![Pasted image 20221204210822.png](images/Pasted%20image%2020221204210822.png)
 
 This is not fine, because there is an implied causal relationship from the value of M1 to the value of M2.
 
-![[Pasted image 20221204213007.png]]
+![Pasted image 20221204213007.png](images/Pasted%20image%2020221204213007.png)
 
 This is now OK. M1 is always shown as updated before M2.
 
 ### Weak Consistency
 > Consistency guarantees immediately following a synchronize operation. No guarantees otherwise.
 
-![[Pasted image 20221205171357.png]]
+![Pasted image 20221205171357.png](images/Pasted%20image%2020221205171357.png)
 
 **Synchronization points**
 - operations that are available (R, W, Sync)
@@ -279,7 +279,7 @@ This is now OK. M1 is always shown as updated before M2.
 
 In the diagram above, there's no guarantee that P2 will see that M1 was set to `x` by P1. P2 has to perform its own synchronization in order to see that value.
 
-![[Pasted image 20221205171924.png]]
+![Pasted image 20221205171924.png](images/Pasted%20image%2020221205171924.png)
 
 **Variations**
 - single sync operation (Sync)
@@ -289,12 +289,12 @@ In the diagram above, there's no guarantee that P2 will see that M1 was set to `
 This helps prevent unnecessary data movement and coherence operations, but needs to maintain extra state for these additional operations.
 
 ### Additional Examples
-![[Pasted image 20221205172359.png]]
+![Pasted image 20221205172359.png](images/Pasted%20image%2020221205172359.png)
 
 - This trivial example is sequentially consistent.
 - This example is also strictly consistent, which is the ideal case, but not achievable on highly distributed systems.
 
-![[Pasted image 20221205172657.png]]
+![Pasted image 20221205172657.png](images/Pasted%20image%2020221205172657.png)
 
 - Notes
 	- M1's value doesn't affect M2's value
@@ -306,7 +306,7 @@ This helps prevent unnecessary data movement and coherence operations, but needs
 	- No processes see M1's value updated before M2.
 	- This example would not be sequentially consistent if P4 saw `M1 == x` while P3 sees `M1 == 0`
 
-![[Pasted image 20221205173337.png]]
+![Pasted image 20221205173337.png](images/Pasted%20image%2020221205173337.png)
 
 - Notes
 	- M1's value doesn't affect M2's value
@@ -317,6 +317,6 @@ This helps prevent unnecessary data movement and coherence operations, but needs
 - This is **not causally consistent**. If it were causally consistent, P4 should be able to see that M2 is set to `y`, since it sees that M3 is set to `z`.
 - This is also **not sequentially consistent**. P3 sees that M2 was updated, then checked M3 and also saw that it was updated. At the same time, P4 saw that M3 was updated, but M2 was not updated.
 
-![[Pasted image 20221205174310.png]]
+![Pasted image 20221205174310.png](images/Pasted%20image%2020221205174310.png)
 
 - This is weakly consistent, but isn't any other kind of consistent. P2 and P3 didn't perform a Sync before reading, so there's no guarantees about the consistency of the values M1 and M2 seen by P2 and P3.

@@ -128,9 +128,9 @@ For the following question, consider a multi-processor with write-invalidated ca
 
 Determine whether the use of a [dynamic (exponential backoff) delay](https://s3.amazonaws.com/content.udacity-data.com/courses/ud923/notes/ud923-final-dynamic-delay.png) has the **same, better, or worse performance** than a [test-and-test-and-set (“spin on read”) lock](https://s3.amazonaws.com/content.udacity-data.com/courses/ud923/notes/ud923-final-test-and-test-and-set.png). Then, explain why.
 
-![[Pasted image 20221206203415.png]]
+![Pasted image 20221206203415.png](images/Pasted%20image%2020221206203415.png)
 
-![[Pasted image 20221206203443.png]]
+![Pasted image 20221206203443.png](images/Pasted%20image%2020221206203443.png)
 
 Make a performance comparison using each of the following metrics:
 
@@ -221,7 +221,7 @@ Relevant Notes: [[P3L5 IO Management]]
 
 Assume an inode has the following structure:
 
-![[Pasted image 20221206203533.png]]
+![Pasted image 20221206203533.png](images/Pasted%20image%2020221206203533.png)
 
 Also assume that **each block pointer element is 4 bytes**.
 
@@ -258,7 +258,7 @@ Write the elements of the C data structure that corresponds to the 3D coordinate
 
 Consider the following timeline where ‘f’ is distributed shared file and P1 and P2 are processes:
 
-![[Pasted image 20221206203632.png]]
+![Pasted image 20221206203632.png](images/Pasted%20image%2020221206203632.png)
 
 Other Assumptions:
 
@@ -295,7 +295,7 @@ Relevant: [[P4L2 Distributed File Systems (DFS)]]
 
 Consider the following sequence of operations by processors P1, P2, and P3 which occurred in a distributed shared memory system:
 
-![[Pasted image 20221206203750.png]]
+![Pasted image 20221206203750.png](images/Pasted%20image%2020221206203750.png)
 
 Notation
 

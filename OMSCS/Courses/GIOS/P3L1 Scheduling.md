@@ -32,7 +32,7 @@ The CPU scheduler
 	- enter user mode
 	- set the program counter
 
-![[Pasted image 20221009162249.png]]
+![Pasted image 20221009162249.png](images/Pasted%20image%2020221009162249.png)
 
 Scheduling is choosing which **task** should be moved from **ready** to **running**. Advanced mode is also selecting which CPU core the task should run on. Both are selected via a scheduling policy/algorithm, and the data structure used for the **ready queue (runqueue)**. Usually the **runqueue** data structure format and the scheduling policy/alg are tightly coupled.
 
@@ -79,16 +79,16 @@ biggest downside, low priority tasks may never run. #starvation
 - $priority = f(priority_{actual}, time_{waiting})$
 
 #### Example
-![[Pasted image 20221009165215.png]]
+![Pasted image 20221009165215.png](images/Pasted%20image%2020221009165215.png)
 
-![[20221009_165658.jpg]]
+![20221009_165658.jpg](images/20221009_165658.jpg)
 
 ### Priority Inversion
 This happens when
 - a lower priority task acquires a lock that a higher priority task also wants to acquire
 - the higher priority task arrives at the runqueue after the lower priority task acquired the lock
 
-![[Pasted image 20221009170610.png]]
+![Pasted image 20221009170610.png](images/Pasted%20image%2020221009170610.png)
 
 Solution:
 - temporarily boost priority of mutex owners
@@ -135,7 +135,7 @@ balance benefits and overheads
 #### CPU bound tasks
 better off picking a **higher** timeslice value
 
-![[Pasted image 20221009173809.png]]
+![Pasted image 20221009173809.png](images/Pasted%20image%2020221009173809.png)
 
 - Timeslice = 1 second
 	- throughput = 2 / (10 + 10 + 19*0.1) = 0.091 tasks/second
@@ -154,11 +154,11 @@ better off picking a **higher** timeslice value
 
 When tasks are purely I/O bound, tasks will end up preempting themselves, so timeslice duration doesn't really matter that much.
 
-![[Pasted image 20221009174324.png]]
+![Pasted image 20221009174324.png](images/Pasted%20image%2020221009174324.png)
 
 When you have a mix of I/O and CPU -bound tasks, longer timeslicing can appear better for average completion time, but **shorter** timeslicing is better for throughput and average wait time.
 
-![[Pasted image 20221010095630.png]]
+![Pasted image 20221010095630.png](images/Pasted%20image%2020221010095630.png)
 
 - for Timeslice = 1sec
 	- avg. comp. time = (21.9 + 20.8) / 2 = 21.35
@@ -168,7 +168,7 @@ When you have a mix of I/O and CPU -bound tasks, longer timeslicing can appear b
 	- avg. comp. time = (11.2 + 24.3) / 2 = 17.75 seconds
 
 #### Quiz
-![[Pasted image 20221010122458.png]]
+![Pasted image 20221010122458.png](images/Pasted%20image%2020221010122458.png)
 
 > **Helpful Steps to Solve:**
 > 1. Determine a consistent, recurring interval
@@ -230,7 +230,7 @@ Recurring Interval would be:
 	- what about tasks that dynamically change behavior during different execution phases?
 
 #### Dealing with different timeslice values
-![[Pasted image 20221010195444.png]]
+![Pasted image 20221010195444.png](images/Pasted%20image%2020221010195444.png)
 
 1. tasks enter topmost queue
 2. if task yields voluntarily before 8ms timeslice expires
@@ -314,14 +314,14 @@ CFS scheduling alg
 ## Scheduling on Multi-CPU Systems
 
 ### Shared memory multiprocessors (SMP)
-![[Pasted image 20221010203053.png]]
+![Pasted image 20221010203053.png](images/Pasted%20image%2020221010203053.png)
 
 - CPUs each have private on-chip caches (L1, L2, ...)
 - Shared last-level cache (LLC)
 - Shared memory (DRAM)
 
 ### Multicore CPUs
-![[Pasted image 20221010203207.png]]
+![Pasted image 20221010203207.png](images/Pasted%20image%2020221010203207.png)
 
 - CPUs contain multiple cores
 - cores have private caches (L1, L2, ...)
@@ -334,7 +334,7 @@ CFS scheduling alg
 - keep tasks on same CPU as much as possible
 - **hierarchical** scheduler architecture
 
-![[Pasted image 20221010203838.png]]
+![Pasted image 20221010203838.png](images/Pasted%20image%2020221010203838.png)
 
 **per-CPU run queues**
 - load balance tasks across CPUs

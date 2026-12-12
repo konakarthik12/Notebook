@@ -149,9 +149,9 @@ Each CPU has to list the atomic instructions that it supports.
 
 ## Shared Memory Multiprocessors
 
-![[Pasted image 20221105205512.png]]
+![Pasted image 20221105205512.png](images/Pasted%20image%2020221105205512.png)
 
-![[Pasted image 20221105205528.png]]
+![Pasted image 20221105205528.png](images/Pasted%20image%2020221105205528.png)
 
 - reminder, shared memory multiprocessor systems are multiple CPUs that access shared memory locations
 - caches
@@ -293,7 +293,7 @@ Common problem in spinlock implementations
 - everyone sees the lock is free at the same time
 	- use a queuing lock to make sure not everyone sees the lock is free at the same time
 
-![[Pasted image 20221105222039.png]]
+![Pasted image 20221105222039.png](images/Pasted%20image%2020221105222039.png)
 
 - set unique ticket for arriving threads
 - assigned `queue[ticket]` is private lock
@@ -337,7 +337,7 @@ unlock:
 Best benefit, only 1 CPU/thread sees that the lock is free and tries to acquire the lock at a time.
 
 ## Performance Comparison
-![[Pasted image 20221105223723.png]]
+![Pasted image 20221105223723.png](images/Pasted%20image%2020221105223723.png)
 
 **Note: Spin on Read and queue have their colors swapped in the legend.**
 

@@ -45,7 +45,7 @@ There is no supplemental paper for this module.
 ### Basic I/O Features
 Any device can be abstracted to have the following core features
 
-![[Pasted image 20221106100703.png]]
+![Pasted image 20221106100703.png](images/Pasted%20image%2020221106100703.png)
 
 - control registers
 	- command registers
@@ -69,7 +69,7 @@ Any device can be abstracted to have the following core features
 	- peripheral bus
 	- bridges handle differences
 
-![[Pasted image 20221106100858.png]]
+![Pasted image 20221106100858.png](images/Pasted%20image%2020221106100858.png)
 
 ## Device Drivers
 - The modules that plug in to OSes to handle/control devices
@@ -82,7 +82,7 @@ Any device can be abstracted to have the following core features
 	- device independence
 	- device diversity
 
-![[Pasted image 20221106101236.png]]
+![Pasted image 20221106101236.png](images/Pasted%20image%2020221106101236.png)
 
 ## Types of Devices
 **block/disk**
@@ -162,7 +162,7 @@ z.read1(12)
 - This option is better when the data size and/or data transfer frequency is lower.
 
 ### Direct Memory Access (DMA)
-![[Pasted image 20221106104251.png]]
+![Pasted image 20221106104251.png](images/Pasted%20image%2020221106104251.png)
 
 - relies on DMA controller, specialized hardware
 - CPU "programs" the device
@@ -198,10 +198,10 @@ This is the typical flow of control whenever a process performs an I/O request v
 	- performs the request
 - results propagate back up the stack
 
-![[Pasted image 20221106104943.png]]
+![Pasted image 20221106104943.png](images/Pasted%20image%2020221106104943.png)
 
 ## OS Bypass
-![[Pasted image 20221106105436.png]]
+![Pasted image 20221106105436.png](images/Pasted%20image%2020221106105436.png)
 
 - It's not necessary to go through the kernel
 - device regs/data are directly accessible by user process
@@ -215,7 +215,7 @@ This is the typical flow of control whenever a process performs an I/O request v
 ## Sync vs Async Access
 > What happens to a calling thread?
 
-![[Pasted image 20221106105911.png]]
+![Pasted image 20221106105911.png](images/Pasted%20image%2020221106105911.png)
 
 ### Synchronous I/O Operations
 - process blocks, will be context switched off
@@ -246,7 +246,7 @@ This is the typical flow of control whenever a process performs an I/O request v
 	- protocol specific APIs
 - Block devices are the typical storage backend for file systems
 
-![[Pasted image 20221106111041.png]]
+![Pasted image 20221106111041.png](images/Pasted%20image%2020221106111041.png)
 
 ## Block Device System Call
 ```c
@@ -265,7 +265,7 @@ int ioctl(int fd, unsigned long request, ...);
 	- The OS caches files when it has free memory.
 	- Configuring your own ramdisk is reinventing the wheel
 
-![[Pasted image 20221106112720.png]]
+![Pasted image 20221106112720.png](images/Pasted%20image%2020221106112720.png)
 
 ### VFS Abstractions
 - file: elements on which the VFS operates
@@ -318,7 +318,7 @@ int ioctl(int fd, unsigned long request, ...);
 	- data blocks
 		- contain the file data
 
-![[Pasted image 20221106114818.png]]
+![Pasted image 20221106114818.png](images/Pasted%20image%2020221106114818.png)
 
 ## inodes
 > index of all blocks corresponding to a single file
@@ -338,7 +338,7 @@ int ioctl(int fd, unsigned long request, ...);
 		- 1kB block size
 		- 32kB max file size
 
-![[Pasted image 20221106114934.png]]
+![Pasted image 20221106114934.png](images/Pasted%20image%2020221106114934.png)
 
 ### Indirect inode pointers
 - inodes with indirect pointers are an index of all disk blocks corresponding to a file
@@ -366,7 +366,7 @@ int ioctl(int fd, unsigned long request, ...);
 		- 256 pointers per dip block, 256 pointers per ip block, 1kB per data block
 		- $256*256*1kB=64MB$
 
-![[Pasted image 20221106132408.png]]
+![Pasted image 20221106132408.png](images/Pasted%20image%2020221106132408.png)
 
 - Advantage of indirect pointers, small inodes can encode large file sizes
 - Disadvantage, file access slowdown

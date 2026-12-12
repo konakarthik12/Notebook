@@ -23,7 +23,7 @@ IPC is a set of OS-supported mechanisms for interaction among processes. There's
 
 ## Message-Based IPC (Message-Passing)
 
-![[Pasted image 20221017201524.png]]
+![Pasted image 20221017201524.png](images/Pasted%20image%2020221017201524.png)
 
 - `send`ing and `recv`ing of messages
 	- send: system call + data copy
@@ -65,7 +65,7 @@ IPC is a set of OS-supported mechanisms for interaction among processes. There's
 	- OS is smart enough to find the most efficient route between processes.
 
 ## Shared Memory IPC
-![[Pasted image 20221017202330.png]]
+![Pasted image 20221017202330.png](images/Pasted%20image%2020221017202330.png)
 - processes `read` and `write` to a shared memory region
 - OS establishes shared channel between the processes
 	- physical pages are mapped into the virtual address spaces of 2 different processes
@@ -99,7 +99,7 @@ Tradeoff exercised in Windows: "Local" procedure calls (LPC)
 
 ## Shared Memory Lifecycle
 
-![[Pasted image 20221017203246.png]]
+![Pasted image 20221017203246.png](images/Pasted%20image%2020221017203246.png)
 
 1. Create
 	1. OS assigns unique key to the segment
@@ -234,7 +234,7 @@ pthreads aren't necessarily always supported on every platform for managing acce
 - data passing/sync protocols are up to the programmer
 - "with great power comes great responsibility"
 
-![[Pasted image 20221017211555.png]]
+![Pasted image 20221017211555.png](images/Pasted%20image%2020221017211555.png)
 
 ### How Many Segments?
 - 1 large segment?

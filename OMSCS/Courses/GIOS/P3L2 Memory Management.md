@@ -42,7 +42,7 @@ This is the dominant method for memory management.
 ## Hardware Support for Memory Management
 Hardware integrates memory mgmt mechanisms
 
-![[Pasted image 20221016153549.png]]
+![Pasted image 20221016153549.png](images/Pasted%20image%2020221016153549.png)
 
 CPU package has a **Memory Management Unit (MMU)**.
 - translates virtual to physical addresses
@@ -70,7 +70,7 @@ Actual allocation of memory is performed in software by the OS, i.e. determining
 - page tables are implemented as a "map" that tells the OS/hardware where to find a VA in Physical memory
 - page tables translate the first address of a VA page to the first address of a PA page frame. The other addresses in the page are contiguous
 
-![[Pasted image 20221016160259.png]]
+![Pasted image 20221016160259.png](images/Pasted%20image%2020221016160259.png)
 
 Virtual address anatomy
 - Contain a Virtual Page Number (VPN), and an offset
@@ -102,7 +102,7 @@ Note that they're per-process
 	- Accessed (for read/write)
 	- Protection bits (Read, Write, eXecute)
 
-![[Pasted image 20221016163032.png]]
+![Pasted image 20221016163032.png](images/Pasted%20image%2020221016163032.png)
 
 The MMU uses page table entries to validate access to pages
 - PFN is used to generate PA and access it
@@ -141,7 +141,7 @@ Page tables assumes an entry per VPN, regardless of whether the corresponding vi
 ## Multi-Level Page Tables
 Page tables have evolved from a "flat" page table map to a hierarchical page table map.
 
-![[Pasted image 20221016165629.png]]
+![Pasted image 20221016165629.png](images/Pasted%20image%2020221016165629.png)
 
 The **outer page table** or **top page table** is the **page table directory**. Instead of pointing to memory pages, the table points to smaller page tables.
 
@@ -152,7 +152,7 @@ To account for this, the OS splits virtual addresses into 3 components
 - $p_2$ the PTE in the inner page table. This table is identified by the outer page table as $p_1$
 - $d$ the page offset
 
-![[Pasted image 20221016170148.png]]
+![Pasted image 20221016170148.png](images/Pasted%20image%2020221016170148.png)
 
 This scheme can be extended to add additional layers. Each additional layer adds another directory that points to page table directories. This technique is important on 64-bit architectures. Page table requirements are larger, but address space of processes are more sparse, meaning larger gaps between allocated memory pages. Could samve more internal page table components.
 
@@ -166,7 +166,7 @@ This scheme can be extended to add additional layers. Each additional layer adds
 	- increased translation latency, increased memory access latency
 
 ### Quiz
-![[Pasted image 20221016171658.png]]
+![Pasted image 20221016171658.png](images/Pasted%20image%2020221016171658.png)
 
 #### Address Format 1
 The full Page Table is initialized, always. The VPN is 6 bits. This means the table can hold $2^6$ PTEs. This means the OS always initializes 64 PTEs.
@@ -205,7 +205,7 @@ On an x86 Core i7
 
 Adding process ID (pid) to the logical address.
 
-![[Pasted image 20221016173750.png]]
+![Pasted image 20221016173750.png](images/Pasted%20image%2020221016173750.png)
 
 Problem, no clever search technique for finding a PID/p combo in the page table. Getting an entry from the page table is an `O(n)` operation, where `n` is the number of pages. The TLB will help, but not every time.
 
@@ -214,12 +214,12 @@ A hashing page table
 - The hash is used to lookup the PFN
 - The hashes point to a linked list of PFNs, possible matches for the VPN.
 
-![[Pasted image 20221016174442.png]]
+![Pasted image 20221016174442.png](images/Pasted%20image%2020221016174442.png)
 
 ## Segmentation
 Using segments instead of pages for memory management
 
-![[Pasted image 20221016174532.png]]
+![Pasted image 20221016174532.png](images/Pasted%20image%2020221016174532.png)
 
 - segments have arbitrary granularity
 - typically correspond to similar data components
@@ -235,7 +235,7 @@ Using segments instead of pages for memory management
 		- segmentation is supported for backwards compatibility
 		- paging is supported and recommended
 
-![[Pasted image 20221016174724.png]]
+![Pasted image 20221016174724.png](images/Pasted%20image%2020221016174724.png)
 
 ## Page Size
 - 10-bit offset? -> 1kB page size
@@ -290,15 +290,15 @@ User-level allocators
 ## Memory Allocation Challenges
 **External fragmentation:** This can occur when successive alloc and free calls cause the system to be unable to alloc a new contiguous block, even when there's enough total free memory, due to the free memory not being contiguous.
 
-![[Pasted image 20221016182723.png]]
+![Pasted image 20221016182723.png](images/Pasted%20image%2020221016182723.png)
 
 If the allocator has information about upcoming requests, it could add gaps in between different contiguous blocks. This permits coalescing/aggregation of free areas.
 
-![[Pasted image 20221016182910.png]]
+![Pasted image 20221016182910.png](images/Pasted%20image%2020221016182910.png)
 
 ## Linux Kernel Allocators
 ### Buddy Allocator
-![[Pasted image 20221016205538.png]]
+![Pasted image 20221016205538.png](images/Pasted%20image%2020221016205538.png)
 - start with $2^x$ area
 - On request, recursively subdivide the area into $2^x$ chunks and find smallest $2^x$ chunk that can satisfy the request.
 - On free, check "buddy" to see if the chunk can be aggregated into a larger chunk.
@@ -308,7 +308,7 @@ Fragmentation still occurs. Aggregation of free areas is fast.
 Areas are powers of 2 to make starting addresses of "buddies" only differ by one bit.
 
 ### Slab Allocator
-![[Pasted image 20221016205513.png]]
+![Pasted image 20221016205513.png](images/Pasted%20image%2020221016205513.png)
 
 Linux also uses the Slab allocator in the kernel
 - caches for common object types/sizes, on top of contiguous memory.
@@ -322,7 +322,7 @@ virtual memory is much much larger than physical memory
 
 demand paging is when pages get swapping in/out of memory and a swap partition (e.g. on the disk)
 
-![[Pasted image 20221016210130.png]]
+![Pasted image 20221016210130.png](images/Pasted%20image%2020221016210130.png)
 
 1. When a page is not in memory, the relevant bit in the page table is set 0.
 2. If there's a reference to that page, the CPU will trap the instruction, the OS kernel will then handle the exception.
@@ -372,7 +372,7 @@ On process creation
 		- page fault, copy the page
 		- pay copy cost on demand and only if necessary
 
-![[Pasted image 20221016211432.png]]
+![Pasted image 20221016211432.png](images/Pasted%20image%2020221016211432.png)
 
 ## Failure Management
 ### Checkpointing
