@@ -15,4 +15,6 @@ Condensed versions of the P3 and P4 lecture notes, meant for final exam review. 
 | P4L3 | [Distributed Shared Memory](P4L3%20Distributed%20Shared%20Memory.md) | Granularity and false sharing; strict ⊃ sequential ⊃ causal ⊃ weak |
 | P4L4 | [Datacenter Technologies](P4L4%20Datacenter%20Technologies.md) | Homogeneous vs. heterogeneous scale-out; IaaS/PaaS/SaaS; 1 − (1−p)ⁿ |
 
+**Answers to the official review questions:** [Final Exam Questions - Answers](Final%20Exam%20Questions%20-%20Answers.md)
+
 Practice questions: [P4LX Final Preparation](../P4LX%20Final%20Preparation.md) · [P4LX2 Final Exam Review Questions](../P4LX2%20Final%20Exam%20Review%20Questions.md)
