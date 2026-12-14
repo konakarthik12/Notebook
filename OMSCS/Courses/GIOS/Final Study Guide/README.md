@@ -17,4 +17,6 @@ Condensed versions of the P3 and P4 lecture notes, meant for final exam review. 
 
 **Answers to the official review questions:** [Final Exam Questions - Answers](Final%20Exam%20Questions%20-%20Answers.md)
 
+**Extra practice problems (new, not from the sample final):** [Practice Problems](Practice%20Problems.md)
+
 Practice questions: [P4LX Final Preparation](../P4LX%20Final%20Preparation.md) · [P4LX2 Final Exam Review Questions](../P4LX2%20Final%20Exam%20Review%20Questions.md)
